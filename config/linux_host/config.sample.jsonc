@@ -40,6 +40,23 @@
   // Omit to show a plain text OpenFreeMap tile server message.
   // "root_redirect_url": "https://openfreemap.org",
 
+  // Optional: outbound proxy for servers without direct internet access. Set it here only;
+  // the deploy derives every proxy setting from it. See docs/restricted_network.md.
+  // "proxy": {
+  //   "http": "http://proxy.example.internal:3128",
+  //   "https": "http://proxy.example.internal:3128",
+  //   "no_proxy": "localhost,127.0.0.1,.example.internal",
+  // },
+
+  // Optional: replacements for the upstream download sources. Omitted keys keep the upstream URL.
+  // "mirrors": {
+  //   "nginx_key": "https://mirror.example.internal/nginx/nginx_signing.key",
+  //   "nginx_repo": "https://mirror.example.internal/nginx/mainline/ubuntu",
+  //   "uv_index": "https://mirror.example.internal/pypi/simple",
+  //   "python_install_mirror": "https://mirror.example.internal/python-build-standalone",
+  //   "uv_install": "https://mirror.example.internal/uv/install.sh",
+  // },
+
   // Use ["monaco"] for first deploys and tests (planet is a ~162 GB download).
   "areas": ["monaco"],
 
