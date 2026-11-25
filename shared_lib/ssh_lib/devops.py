@@ -12,6 +12,7 @@ BORG_BIN = '/usr/local/bin/borg'
 BORG_MAJOR = 1
 RCLONE_BIN = '/usr/bin/rclone'
 UV_BIN = '/usr/local/bin/uv'
+UV_INSTALL_URL = 'https://astral.sh/uv/install.sh'
 
 
 def ensure_devops_tools(c: Connection) -> None:
@@ -36,14 +37,12 @@ def ensure_borg(c: Connection) -> None:
     c.run(f'{BORG_BIN} --version')
 
 
-def ensure_uv(c: Connection) -> None:
+def ensure_uv(c: Connection, *, install_url: str | None = None) -> None:
     if exists(c, UV_BIN):
         return
 
-    c.sudo(
-        'env UV_UNMANAGED_INSTALL=/usr/local/bin sh -c '
-        "'curl -LsSf https://astral.sh/uv/install.sh | sh'"
-    )
+    url = install_url or UV_INSTALL_URL
+    c.sudo(f"env UV_UNMANAGED_INSTALL=/usr/local/bin sh -c 'curl -LsSf {shlex.quote(url)} | sh'")
     c.run(f'{UV_BIN} --version')
 
 

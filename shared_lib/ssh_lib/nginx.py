@@ -7,12 +7,19 @@ from .utils import exists, put, ubuntu_codename
 
 
 NGINX_REPO_NAME = 'nginx'
+NGINX_KEY_URL = 'https://nginx.org/keys/nginx_signing.key'
+NGINX_REPO_URL = 'https://nginx.org/packages/mainline/ubuntu'
 
 
 def deploy_nginx_base_config(
-    c: Connection, assets_dir: str | Path, *, install_cloudflare_conf: bool = True
+    c: Connection,
+    assets_dir: str | Path,
+    *,
+    install_cloudflare_conf: bool = True,
+    nginx_key_url: str | None = None,
+    nginx_repo_url: str | None = None,
 ) -> None:
-    update_nginx_packages(c)
+    update_nginx_packages(c, key_url=nginx_key_url, repo_url=nginx_repo_url)
 
     c.sudo('mkdir -p /data/nginx/config /data/nginx/logs /data/nginx/sites /data/nginx/acme')
     lock_down_acme_dir(c, '/data/nginx/acme')
@@ -31,12 +38,14 @@ def deploy_nginx_base_config(
     c.sudo('systemctl restart nginx')
 
 
-def update_nginx_packages(c: Connection) -> None:
+def update_nginx_packages(
+    c: Connection, *, key_url: str | None = None, repo_url: str | None = None
+) -> None:
     setup_apt_repository(
         c,
         repo_name=NGINX_REPO_NAME,
-        key_url='https://nginx.org/keys/nginx_signing.key',
-        repo_url='https://nginx.org/packages/mainline/ubuntu',
+        key_url=key_url or NGINX_KEY_URL,
+        repo_url=repo_url or NGINX_REPO_URL,
         suite=ubuntu_codename(c),
         component='nginx',
     )

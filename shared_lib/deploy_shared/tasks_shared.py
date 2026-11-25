@@ -11,14 +11,14 @@ from shared_lib.ssh_lib.pkg_base import pkg_base, pkg_upgrade
 from shared_lib.ssh_lib.utils import add_user, enable_sudo, put, put_dir_tarball, sudo_cmd
 
 
-def prepare_shared(c: Connection, deploy_config: Any) -> None:
+def prepare_shared(c: Connection, deploy_config: Any, *, uv_install_url: str | None = None) -> None:
     # Creates ofm user with uid=2000, disabled password and nopasswd sudo.
     add_user(c, 'ofm', uid=2000, system=False)
     enable_sudo(c, 'ofm', nopasswd=True)
 
     pkg_upgrade(c)
     pkg_base(c)
-    ensure_uv(c)
+    ensure_uv(c, install_url=uv_install_url)
 
     c.sudo(f'mkdir -p {deploy_config.remote_config_dir}')
     c.sudo(f'chown ofm:ofm {deploy_config.remote_config_dir}')
