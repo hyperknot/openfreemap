@@ -60,6 +60,7 @@ Edit `config/linux_host/self-hosted.jsonc` and fill it out:
 - set `hosts` to your SSH alias(es)
 - set `auto_update`: `true` follows new releases; `false` pins the host to the version deployed at setup time, with no network access after the first successful sync
 - set `areas`: use `["monaco"]` for the first quick deploy, then `["planet", "monaco"]` for the full deploy
+- optional: if the server reaches the internet only through a proxy or internal mirrors, set `proxy` and `mirrors` as described in the [restricted network docs](restricted_network.md)
 
 #### 3. Set up Python if you don't have it yet
 
