@@ -32,6 +32,8 @@ If you run it on a non-clean server, please understand that this will modify you
 
 The scripts do not manage your firewall. Make sure ports 80 and 443 are reachable. If your domains are proxied through Cloudflare, consider allowing these ports only from [Cloudflare's IP ranges](https://www.cloudflare.com/ips/), so the server cannot be reached directly.
 
+Behind Cloudflare, also add a request header transform rule that removes the `Origin` header for your tile hostname (Rules → Transform Rules → Modify Request Header, operation Remove, header `Origin`). Cloudflare's default cache key includes `Origin`, so without the rule every website embedding your map gets its own cached copy of every tile, and a cache purge by URL misses those copies. The responses are the same for every website (`Access-Control-Allow-Origin: *`), so removing it is safe.
+
 ---
 
 ## Instructions
@@ -121,6 +123,8 @@ x-ofm-debug: latest JSON monaco
 ```
 
 `https://YOUR_DOMAIN/planet/latest` always points to the active deployed Planet TileJSON, and `/planet/latest/{z}/{x}/{y}.pbf` serves its tiles. Any non-existing version also serves the active version. `/planet/latest` and non-existing version TileJSON responses may be cached for up to 1 hour, and their tiles for up to 1 day; specific version URLs are cached long term.
+
+Every area is also served under `backup_{area}` with the same data, for example `https://YOUR_DOMAIN/backup_planet/latest`. The `backup_mode` config flag points the hosted styles there.
 
 ### Synchronization and retained versions
 
