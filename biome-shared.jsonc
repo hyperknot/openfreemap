@@ -1,6 +1,18 @@
 {
   "files": {
     "maxSize": 100000,
+    // useTailwindSortedClasses is a project rule, so Biome indexes the repo before linting.
+    // No enabled rule reads dependencies. Only the /** form also keeps out files reached by
+    // import resolution (biomejs/biome#13573); the bare folder form still costs ~0.4 s per run.
+    // Local configs add only exclusions: a local "**" after this would re-include node_modules.
+    "includes": ["**", "!!**/node_modules/**"],
+  },
+  // Keeps the project scan out of gitignored folders (.venv, data dumps, build output).
+  // Biome also honors .ignore files (meant for rg), so tracked files they match aren't checked.
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
   },
 
   "formatter": {
@@ -44,15 +56,18 @@
         "noImplicitCoercions": "error",
         "noUselessUndefined": "error",
       },
+      "performance": {
+        // Flags Playwright's Locator.innerText(), and hk's --unsafe fix would rewrite it to
+        // textContent(), which returns string | null and ignores rendered layout.
+        "useDomNodeTextContent": "off",
+      },
       "nursery": {
-        "useSortedClasses": {
-          "level": "error",
-          "options": {
-            "attributes": ["class", "classList"],
-          },
-        },
+        "useTailwindSortedClasses": "error",
       },
     },
+  },
+  "tailwind": {
+    "attributes": ["class", "classList"],
   },
   "javascript": {
     "formatter": {
