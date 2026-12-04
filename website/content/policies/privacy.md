@@ -5,7 +5,7 @@ description: 'OpenFreeMap is completely free and collects minimal data: no user 
 
 # OpenFreeMap Privacy Policy
 
-**Last Updated:** October 8, 2026
+**Last Updated:** December 5, 2026
 
 ## Summary
 
@@ -49,6 +49,8 @@ We collect minimal data to maintain functionality and security:
 - **Error Logs:** If the server encounters an error, the error log may include the IP address and requested URL. These logs are deleted after 7 days.
 
 - **IP Addresses (Temporary & Limited):** By default, our access logs do not contain IP addresses. However, if we detect a security incident (such as an attack on our service) or misuse, we may temporarily enable IP logging for a maximum of 30 days to investigate and resolve the issue. After this period or once the issue is resolved (whichever comes first), any logs containing IP addresses are permanently deleted.
+
+- **Server Location:** Our servers are hosted by Hetzner Online GmbH in Germany and Finland, where all logs are stored.
 
 - **Cloudflare:** We may use Cloudflare as a CDN to improve service delivery. Cloudflare may collect certain information as described in their [privacy policy](https://www.cloudflare.com/privacypolicy/).
 
