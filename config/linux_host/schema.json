@@ -33,6 +33,33 @@
       "description": "Optional URL to redirect the tile server root path (/) to. Omit to show a plain text OpenFreeMap tile server message.",
       "pattern": "^https?://[^\\s;{}]+$"
     },
+    "proxy": {
+      "type": "object",
+      "description": "Optional outbound proxy for servers that reach the internet only through one. Set it once here: curl, wget, aria2, uv, apt and the sync cron environment are derived from it. Omit when the server has direct access.",
+      "additionalProperties": false,
+      "properties": {
+        "http": { "$ref": "#/definitions/url" },
+        "https": { "$ref": "#/definitions/url" },
+        "no_proxy": {
+          "type": "string",
+          "description": "Comma-separated hosts, domains or CIDR ranges that bypass the proxy.",
+          "pattern": "^[A-Za-z0-9.,:_*/\\[\\]-]*$"
+        }
+      },
+      "required": ["http", "https"]
+    },
+    "mirrors": {
+      "type": "object",
+      "description": "Optional replacements for the upstream sources the server downloads from. Each key defaults to its upstream URL when omitted.",
+      "additionalProperties": false,
+      "properties": {
+        "nginx_key": { "$ref": "#/definitions/url" },
+        "nginx_repo": { "$ref": "#/definitions/url" },
+        "uv_index": { "$ref": "#/definitions/url" },
+        "python_install_mirror": { "$ref": "#/definitions/url" },
+        "uv_install": { "$ref": "#/definitions/url" }
+      }
+    },
     "areas": {
       "type": "array",
       "minItems": 1,
@@ -55,6 +82,11 @@
   },
   "required": ["domains", "hosts", "auto_update", "areas"],
   "definitions": {
+    "url": {
+      "type": "string",
+      "description": "http(s) URL without whitespace, quotes or backslashes, because it is written into config files and shell commands on the server.",
+      "pattern": "^https?://[^\\s;{}\"'\\\\]+$"
+    },
     "cert-upload": {
       "type": "object",
       "description": "Upload your own certificate. Ideal for Cloudflare Origin Certificates with 15 year expiry. Steps: 1) Create an Origin Certificate on Cloudflare at SSL/TLS / Origin Server. 2) Generate private key and CSR with Cloudflare: Private key type: ECC, Certificate Validity: 15 years. 3) Key format: PEM. Save origin certificate as something.cert and private key as something.key in the same directory.",

@@ -62,7 +62,7 @@ The only way this project can possibly work is to be super focused about what it
 
 ## Self hosting
 
-See [self hosting docs](docs/self_hosting.md).
+See [self hosting docs](docs/self_hosting.md). For servers without direct internet access, behind an outbound proxy or internal mirrors, see [restricted network docs](docs/restricted_network.md).
 
 ## What is the tech stack?
 

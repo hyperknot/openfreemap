@@ -11,7 +11,12 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["basedpyright>=1.39.9", "nginxfmt>=1.0.0", "ruff>=0.14.6"]
+dev = [
+    "basedpyright>=1.39.9",
+    "nginxfmt>=1.0.0",
+    "pytest>=9.2.0",
+    "ruff>=0.14.6",
+]
 
 [build-system]
 requires = ["uv_build"]
