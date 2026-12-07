@@ -56,7 +56,7 @@ The only way this project can possibly work is to be super focused about what it
 
 2. OpenFreeMap is not something you can install locally. This repo is a deploy script specifically made to set up clean Ubuntu 24.04 servers or virtual machines. It uses [Fabric](https://www.fabfile.org/) and runs commands over SSH. With a single command it can set up a production-ready server, both the linux_host and tilegen components.
 
-   This repo is Docker-free on purpose. If someone wants to make a Docker-based version of this, I'm more than happy to link it here.
+   This repo is Docker-free on purpose. For Docker-based versions made by the community, see [Community Docker images](#community-docker-images).
 
 3. OpenFreeMap does not promise worry-free automatic updates for self-hosters. Only use the `auto_update` linux_host if you keep a close eye on this repo.
 
@@ -169,6 +169,14 @@ Unfortunately, on Cloudflare, range requests in 90 GB files have terrible latenc
 Of course, with normal usage, you might fall within cloud vendor's free tier, but the internet is full of stories about people receiving surprise bills from AWS, sometimes amounting to thousands of dollars. It only takes one bad crawling bot getting stuck in a loop on your website to trigger such a bill.
 
 In short, using cloud vendors would make it impossible for me to offer this service for free — this project simply wouldn't exist.
+
+## Community Docker images
+
+These Docker-based versions are made by the community. They are unofficial and not maintained by OpenFreeMap; please report issues to their repos.
+
+- [hbre/openfreemap](https://github.com/hbre/openfreemap) - linux_host as a Docker image for amd64 and arm64, kept in sync with this repo
+
+If you make one, let me know and I'll add it here.
 
 ## Contributing
 
