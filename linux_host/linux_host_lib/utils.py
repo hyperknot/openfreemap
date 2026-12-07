@@ -37,6 +37,11 @@ def download_file_aria2(url: str, local_file: Path) -> None:
         '--max-connection-per-server=8',
         '--file-allocation=none',
         '--min-split-size=1M',
+        # Progress once a minute instead of every second, no result table, errors still shown.
+        '--console-log-level=warn',
+        '--summary-interval=60',
+        '--show-console-readout=false',
+        '--download-result=hide',
         '-d',
         local_file.parent,
         '-o',
