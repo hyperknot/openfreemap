@@ -41,6 +41,10 @@ Contributions are more than welcome!
 
 Please consider sponsoring our project on [GitHub Sponsors](https://github.com/sponsors/hyperknot).
 
+Our bandwidth and planet downloads are generously sponsored by
+
+<a href="https://www.cloudflare.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/cloudflare-white.svg"><img src="docs/assets/cloudflare.svg" alt="Cloudflare" height="36"></picture></a>
+
 ## Limitations of this project
 
 The only way this project can possibly work is to be super focused about what it is and what it isn't. OpenFreeMap has the following limitations by design:
