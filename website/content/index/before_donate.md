@@ -4,9 +4,9 @@ I'm [Zsolt Ero](https://hyperknot.com/) ([email](mailto:zsolt@openfreemap.org)).
 
 After 9 years of running my own map tile infrastructure for [MapHub](https://maphub.net/), I've open-sourced it and launched OpenFreeMap.
 
-X: [@hyperknot](https://x.com/hyperknot) (details) \
-X: [@OpenFreeMapOrg](https://x.com/OpenFreeMapOrg) (announcements) \
-bsky: [@hyperknot.com](https://bsky.app/profile/hyperknot.com)
+Blog: [openfreemap.org/blog](https://openfreemap.org/blog/) (official channel, with [RSS](https://openfreemap.org/rss.xml) and email) \
+Announcements: [@OpenFreeMapOrg](https://x.com/OpenFreeMapOrg) (X), [@openfreemap.org](https://bsky.app/profile/openfreemap.org) (Bluesky) \
+Technical details: [@hyperknot](https://x.com/hyperknot) (X), [@hyperknot.com](https://bsky.app/profile/hyperknot.com) (Bluesky)
 
 GitHub: [openfreemap](https://github.com/hyperknot/openfreemap) and [openfreemap-styles](https://github.com/hyperknot/openfreemap-styles)
 
@@ -14,7 +14,7 @@ GitHub: [openfreemap](https://github.com/hyperknot/openfreemap) and [openfreemap
 
 OpenStreetMap is one of the most important collective projects in history. It began 20 years ago, and today, 3 million edits are made each day!
 
-For a long time, when you wanted to use the map on your website or app, you had to look for a commercial map tile provider and hope your site didn't become too popular. Otherwise, you might end up with a $10,000 bill in a single day, as Hoodmaps [did](https://x.com/levelsio/status/1730659933232730443).
+For a long time, when you wanted to use the map on your website or app, you had to look for a commercial map tile provider and hope your site didn't become too popular. Otherwise, you might end up with a $10,000 bill in a single day.
 
 Self-hosting was an option, but it required a big server and a lot of time to get it right.
 
