@@ -4,7 +4,7 @@ I'm [Zsolt Ero](https://hyperknot.com/) ([email](mailto:zsolt@openfreemap.org)).
 
 After 9 years of running my own map tile infrastructure for [MapHub](https://maphub.net/), I've open-sourced it and launched OpenFreeMap.
 
-Blog: [openfreemap.org/blog](https://openfreemap.org/blog/) (official channel, with [RSS](https://openfreemap.org/rss.xml) and email) \
+Blog: [openfreemap.org/blog](https://openfreemap.org/blog/) (official channel, with [RSS](https://openfreemap.org/rss.xml) and [email](https://openfreemap.org/blog/#subscribe)) \
 Announcements: [@OpenFreeMapOrg](https://x.com/OpenFreeMapOrg) (X), [@openfreemap.org](https://bsky.app/profile/openfreemap.org) (Bluesky) \
 Technical details: [@hyperknot](https://x.com/hyperknot) (X), [@hyperknot.com](https://bsky.app/profile/hyperknot.com) (Bluesky)
 
