@@ -75,21 +75,17 @@ We do **not** collect or process:
 - Email addresses (except when you contact us directly or subscribe to our newsletter)
 - Sensitive personal information (political opinions, religious beliefs, health data, etc.)
 
-### 4. INFORMATION FROM MINORS
-
-Our Site is not intended for persons under 18. We do not knowingly collect information from minors.
-
-### 5. RETENTION
+### 4. RETENTION
 
 All server logs are automatically deleted after 7 days, except logs collected during security incidents, which are deleted after a maximum of 30 days.
 
 Newsletter email addresses are kept until you ask us to delete them. Unsubscribing stops all emails but does not delete your address; email privacy@openfreemap.org to have it permanently deleted.
 
-### 6. SECURITY
+### 5. SECURITY
 
 We implement reasonable security measures to protect your information. For security-related questions, contact security@openfreemap.org.
 
-### 7. YOUR RIGHTS UNDER GDPR
+### 6. YOUR RIGHTS UNDER GDPR
 
 You have the right to:
 
@@ -101,10 +97,6 @@ You have the right to:
 
 To exercise these rights, contact us at privacy@openfreemap.org.
 
-### 8. CHANGES TO THIS POLICY
+### 7. CHANGES TO THIS POLICY
 
 We may update this Policy periodically. Changes will be posted on this page.
-
-### 9. ACCEPTANCE
-
-By using our Site, you agree to this Policy. If you disagree, please refrain from using the Site.
