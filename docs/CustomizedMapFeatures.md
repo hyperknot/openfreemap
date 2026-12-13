@@ -47,8 +47,8 @@ When such a feature has the highway tag an attempt will be made to add each of t
 
 ## Filters ##
 Filters provide us the ability to create conditions under which our custom logic will be executed.
-* __TagValueFillter__: Evaluate if the specified tags value matches one of the provided values.
-* __InverseTagValueFilter__: Inverse of the TagValueFilter, a tags value may not match any of the provided values.
+* __TagValueFilter__: Evaluate if the specified tags value matches one of the provided values.
+* __AbsenceOfTagFilter__: Inverse of the TagValueFilter, a tags value may not match any of the provided values.
 * __HasTagsFilter__: Evaluete if the specified tag is pressent
 * __RelationsFilter__: Evaluate OSM relations of the OSM feature.
 

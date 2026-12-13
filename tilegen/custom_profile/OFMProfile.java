@@ -372,12 +372,12 @@ public class OFMProfile extends OpenMapTilesProfile {
      * @param tagKey The OSM tag key to inspect.
      * @param disallowedValues The set of values that will cause this filter to fail.
      */
-    public static record InverseTagValueFilter(String tagKey, Set<Object> disallowedValues) implements Filter {
+    public static record AbsenceOfTagFilter(String tagKey, Set<Object> disallowedValues) implements Filter {
         /**
          * @param tagKey The OSM tag key to inspect.
          * @param values A varargs list of values that will cause this filter to fail.
          */
-        public InverseTagValueFilter(String tagKey, Object... values) {
+        public AbsenceOfTagFilter(String tagKey, Object... values) {
             this(tagKey, Set.of(values));
         }
 
