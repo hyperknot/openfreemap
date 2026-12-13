@@ -37,6 +37,8 @@ def download_file_aria2(url: str, local_file: Path) -> None:
         '--max-connection-per-server=8',
         '--file-allocation=none',
         '--min-split-size=1M',
+        # No per-second progress line; the 60 s summary (aria2 default) remains.
+        '--show-console-readout=false',
         '-d',
         local_file.parent,
         '-o',
