@@ -28,7 +28,9 @@ def deploy_nginx_base_config(
         c.sudo('rm -f /data/nginx/config/cloudflare.conf')
 
     c.sudo('nginx -t')
-    c.sudo('systemctl restart nginx')
+    # Reload, not restart: a reload keeps open connections, a restart drops them.
+    # reload-or-restart also starts nginx if it isn't running.
+    c.sudo('systemctl reload-or-restart nginx')
 
 
 def update_nginx_packages(c: Connection) -> None:
