@@ -25,6 +25,10 @@
     },
     "telegram_topic_id": {
       "type": "integer"
+    },
+    "heartbeat_url": {
+      "type": "string",
+      "description": "Base URL; each successful cron job requests <heartbeat_url>/tilegen-<command>[-<area>]"
     }
   },
   "required": ["hosts", "cron"]

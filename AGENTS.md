@@ -65,6 +65,8 @@ cd /data/ofm/src && sudo env PYTHONUNBUFFERED=1 ./linux_host/scripts/linux_host.
 cd /data/ofm/src && PYTHONUNBUFFERED=1 ./tilegen/scripts/tilegen.py make-tiles planet
 ```
 
+Never `>>` into `/data/ofm/tilegen/logs` from the root SSH shell: it creates root-owned log files, and cron (as `ofm`) then can't start the job. Use `sudo -u ofm bash -c '... >> log 2>&1'`.
+
 ## Code style
 
 - Prefer simple, direct code over abstractions.

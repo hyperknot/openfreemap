@@ -5,6 +5,7 @@ import sys
 from datetime import UTC, datetime, timedelta
 
 import click
+import requests
 
 from shared_lib.utils.telegram_v2_shared import send_telegram_message
 from tilegen.tilegen_lib.btrfs import append_sha256sum, build_btrfs_image, move_logs
@@ -190,15 +191,27 @@ def _send_telegram(message: str, area: str | None):
     )
 
 
+def _send_heartbeat(area: str | None):
+    # The healthchecks service alerts when these stop, e.g. cron can't start the job at all.
+    url = get_tilegen_config().heartbeat_url
+    if url:
+        name = '-'.join(['tilegen', sys.argv[1], *([area] if area else [])])
+        try:
+            requests.get(f'{url}/{name}', timeout=30)
+        except requests.RequestException:
+            print('heartbeat failed')  # the URL contains the key, so don't print it
+
+
 if __name__ == '__main__':
     if not os.environ.get('OFM_CRON'):
         cli()
     else:
+        area = next((arg for arg in sys.argv if arg in get_tilegen_config().areas), None)
         try:
             cli(standalone_mode=False)
         except Exception as e:
-            area = next((arg for arg in sys.argv if arg in get_tilegen_config().areas), None)
             message = f'ERROR\n{type(e).__name__}: {e}'
             print(message)
             _send_telegram(message, area)
             raise
+        _send_heartbeat(area)

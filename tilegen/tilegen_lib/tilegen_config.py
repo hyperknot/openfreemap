@@ -25,6 +25,7 @@ class TilegenConfig:
     telegram_token: str | None = field(init=False)
     telegram_chat_id: str | None = field(init=False)
     telegram_topic_id: int | None = field(init=False)
+    heartbeat_url: str | None = field(init=False)
 
     rclone_config: Path = field(init=False)
 
@@ -44,6 +45,7 @@ class TilegenConfig:
         self.telegram_token = jsonc_data.get('telegram_token')
         self.telegram_chat_id = jsonc_data.get('telegram_chat_id')
         self.telegram_topic_id = jsonc_data.get('telegram_topic_id')
+        self.heartbeat_url = jsonc_data.get('heartbeat_url')
         self.rclone_config = self.tilegen_config_dir / 'rclone.conf'
 
 

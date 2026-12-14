@@ -8,5 +8,10 @@
   // Operational Telegram alerts (optional):
   // "telegram_token": "123456:ABC...",
   // "telegram_chat_id": "123456789",
-  // "telegram_topic_id": 42
+  // "telegram_topic_id": 42,
+
+  // Heartbeats (optional): each successful cron job requests
+  // <heartbeat_url>/tilegen-<command>[-<area>], e.g. .../tilegen-make-tiles-planet.
+  // A monitoring service alerts when the heartbeats stop.
+  // "heartbeat_url": "https://hc.example.com/KEY"
 }

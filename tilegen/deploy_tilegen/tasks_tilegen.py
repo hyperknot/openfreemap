@@ -109,10 +109,10 @@ def prepare_tilegen(c: Connection, config_path: Path, *, enable_cron: bool) -> N
     c.sudo('chown -R ofm:ofm /data/ofm_keep')
 
     c.sudo(f'mkdir -p {tilegen_deploy_config.remote_tilegen_dir}/logs')
-    c.sudo(
-        f'chown ofm:ofm {tilegen_deploy_config.remote_tilegen_dir} '
-        + f'{tilegen_deploy_config.remote_tilegen_dir}/logs'
-    )
+    c.sudo(f'chown ofm:ofm {tilegen_deploy_config.remote_tilegen_dir}')
+    # Recursive: a manual run as root leaves root-owned log files, and cron (as ofm)
+    # then can't even start the job, because the >> redirect fails.
+    c.sudo(f'chown -R ofm:ofm {tilegen_deploy_config.remote_tilegen_dir}/logs')
 
     if enable_cron:
         put(c, tilegen_deploy_config.local_tilegen_dir / 'cron.d' / 'ofm_tilegen', '/etc/cron.d/')

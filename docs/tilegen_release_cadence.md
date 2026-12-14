@@ -20,6 +20,8 @@ The planet switch starts at 02:00, the lowest traffic hour, because every switch
 
 Once the latest version is deployed, later `set-version` runs in the window do nothing. It uses rclone with credentials, so every error sends a Telegram alert and the next run retries. Telegram is only used for failures.
 
+A job that never starts can't send an alert, e.g. when cron (as `ofm`) can't append to a root-owned log file. So every cron job that succeeds also sends a heartbeat to `<heartbeat_url>/tilegen-<command>[-<area>]` (`heartbeat_url` in the tilegen config), e.g. `tilegen-make-tiles-planet`. The monitoring service sends an alert when the heartbeats stop. Runs without `OFM_CRON=1` send no heartbeat. Deploy also fixes ownership of the log files.
+
 ### Rolling back
 
 During a set-version window, the next cron run overwrites a manual rollback. First comment out the set-version line in `/etc/cron.d/ofm_tilegen`, then run `set-version {area} --version OLD`. Only retained runs (see below) can be rolled back to.
