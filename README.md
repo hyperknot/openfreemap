@@ -8,7 +8,7 @@ You can either [self-host](docs/self_hosting.md) or use our public instance. Eve
 
 Using our **public instance** is completely free: there are no limits on the number of map views or requests. There’s no registration, no user database, no API keys, and no cookies. We aim to cover the running costs of our public instance through donations.
 
-We also provide **weekly** full planet downloads both in Btrfs and MBTiles formats.
+We also provide **weekly** full planet downloads in Btrfs, MBTiles and PMTiles formats.
 
 #### Quick introduction and how to guide: [https://openfreemap.org/](https://openfreemap.org/)
 
@@ -34,7 +34,7 @@ Contributions are more than welcome!
 - Servers in our public instance are currently:
   - 1 server running tilegen
   - 2 servers running linux_host
-- linux_host servers are in Round-Robin DNS configuration with Let's Encrypt provided certificates.
+- The public instance is proxied through Cloudflare, with the linux_host servers as origins.
 - The public instance has been the production basemap service of [MapHub](https://maphub.net/) since June 2024.
 
 ## Sponsoring
@@ -114,13 +114,13 @@ You can run `./linux_host/scripts/linux_host.py --help` to see which options are
 
 #### tilegen
 
-_note: tilegen is 100% optional, as we are providing the processed full planet btrfs files for public download. You can download full planet images updated weekly, both in Btrfs and in MBTiles format._
+_note: tilegen is 100% optional, as we are providing the processed full planet btrfs files for public download. You can download full planet images updated weekly, in Btrfs, MBTiles and PMTiles formats._
 
 The `tilegen` script downloads a full planet OSM extract and runs it through Planetiler.
 
-The created .mbtiles file is then extracted into a Btrfs partition image using the custom [extract_mbtiles](tilegen/tilegen_lib/mbtiles.py) helper. The partition is shrunk using the [shrink_btrfs](tilegen/tilegen_lib/btrfs.py) helper.
+The created .mbtiles file is then extracted into a Btrfs partition image using the custom [extract_mbtiles](tilegen/tilegen_lib/mbtiles.py) helper. The partition is shrunk using the [shrink_btrfs](tilegen/tilegen_lib/btrfs.py) helper. The .mbtiles file is also converted to PMTiles.
 
-Finally, it's uploaded to a public Cloudflare R2 bucket using rclone.
+Finally, all three files are uploaded to a public Cloudflare R2 bucket using rclone.
 
 See [tilegen release cadence](docs/tilegen_release_cadence.md) for observed full-planet run timings and options for tightening the weekly release schedule.
 
@@ -135,8 +135,6 @@ Of course, you are welcome to use custom styles.
 ### Tile versions
 
 `https://tiles.openfreemap.org/planet/latest` always points to the latest deployed TileJSON. Tile URLs can use `/planet/latest/{z}/{x}/{y}.pbf`. Non-existing versions are automatically served as the latest version. TileJSON responses for `/planet/latest` and non-existing versions may be cached for up to 1 hour, and their tiles for up to 1 day; specific version URLs are cached long term.
-
-Every `/planet` URL is also served under `/backup_planet` with the same data, for when a filter list blocks `/planet`. If a custom style's map is blank for ad-block users, change its source URL to `https://tiles.openfreemap.org/backup_planet`.
 
 ### Inspecting tile data
 
@@ -161,8 +159,8 @@ There are two public buckets:
 
 ### Domains
 
-.org - not hosted through CloudFlare \
-.com - hosted through CloudFlare - serving the public buckets
+.org - the website and the public instance (tiles.openfreemap.org), proxied through Cloudflare \
+.com - the public buckets on Cloudflare R2
 
 ### What about PMTiles and using the Cloud?
 
@@ -256,13 +254,13 @@ Everything works. 1 server for tilegen, 2 servers for linux_host. Load-balancing
 
 ## Attribution
 
-Attribution is required. If you are using MapLibre, they are automatically added, you have nothing to do.
+Attribution is required. If you are using MapLibre, it is added automatically, you have nothing to do.
 
-If you are using alternative clients, or if you are using this in printed media or video, you must add the following attribution:
+If you are using other clients, or if you are using this in printed media or video, please add the following attribution:
 
 <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>
 
-You do not need to display the OpenFreeMap part, but it is nice if you do.
+The OpenMapTiles and OpenStreetMap parts are required by their licenses. The OpenFreeMap part is optional, but it is nice if you do.
 
 ## License
 

@@ -5,98 +5,58 @@ description: 'OpenFreeMap is completely free and collects minimal data: no user 
 
 # OpenFreeMap Privacy Policy
 
-**Last Updated:** December 11, 2026
+**Last Updated:** December 17, 2026
+
+OpenFreeMap is run by Hyperknot Software Kft., Petofi Sandor utca 48., Ujlengyel, 2724, Hungary. This policy covers our website (openfreemap.org) and our public tile service (tiles.openfreemap.org), including when our maps are shown in other websites and apps. For questions, contact privacy@openfreemap.org.
 
 ## Summary
 
-OpenFreeMap is completely free and collects minimal data. We believe your privacy is essential.
+- No accounts, no cookies, no tracking.
+- No IP addresses in our access logs.
+- Routine server logs are deleted after 7 days (up to 30 days during a security incident).
+- We never sell data, and only use the infrastructure providers listed below.
 
-**What We Do NOT Collect:**
+## 1. What we collect
 
-- We do **not** have user accounts
-- We do **not** use cookies or tracking technologies
-- We do **not** collect email addresses, unless you subscribe to our blog newsletter
-- We do **not** process any payments
-- We do **not** store IP addresses in our access logs
+When a browser or app loads our website or maps, it sends a normal web request: IP address, requested URL, time, and headers such as User-Agent and Referer. For map tiles, the URL shows the map area being displayed, not the user's location.
 
-**What We DO Collect:**
+Our servers keep:
 
-- **Access Logs:** We collect anonymized logs that include browser type, referring pages, date/time stamps, and operating system—but no IP addresses by default
-- **Error Logs:** If the server encounters an error, the error log may include the IP address and requested URL. These logs are deleted after 7 days
-- **Temporary IP Logs (Only During Security Incidents):** If we detect abuse or a security threat, we may temporarily enable IP logging for up to 30 days to investigate. These logs are deleted after the investigation or 30 days, whichever comes first
-- **Blog Newsletter (Only If You Subscribe):** Your email address to send new blog posts. No tracking; unsubscribe anytime
+- **Access logs:** time, response status and size, referring page and User-Agent. No IP addresses and no URLs.
+- **Error logs:** if a request fails, the error log may include the IP address and the requested URL.
+- **Security incident logs:** if we detect an attack or abuse, we may temporarily log IP addresses to investigate.
+- **Newsletter (only if you subscribe):** your email address.
 
----
+We don't use IP addresses to infer location, and we don't identify or track devices or users.
 
-## Full Privacy Policy
+## 2. Why we collect it, and our role
 
-Your privacy matters to us. Hyperknot Software Kft., based in Hungary, has created this Privacy Policy to explain what information we collect when you visit our Site https://openfreemap.org, why we collect it, and how we use it. This policy also covers our public tile service at https://tiles.openfreemap.org, including when our maps are embedded in other websites or apps.
+We use this data only to run the service and keep it secure, based on our legitimate interest (Art. 6(1)(f) GDPR). We send the newsletter based on your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time by unsubscribing.
 
-The terms "You" and "User" refer to anyone using our Site. "We," "Us," and "Our" refer to Hyperknot Software Kft.
+For websites and apps that use our maps, we are an independent controller. We don't process data on their behalf, so there is no data processing agreement (Art. 28 GDPR) for the public service.
 
-This Privacy Policy is governed by our [Terms of Service](/tos/).
+## 3. Where it is processed
 
-For questions about this policy or data processing, contact us at privacy@openfreemap.org.
+Our tile servers are hosted by Hetzner Online GmbH in Germany and Finland, where all logs are stored. Logs are not backed up.
 
-### 1. INFORMATION WE COLLECT
+Our website and tile service are delivered through Cloudflare, which processes requests as our processor under its [Data Processing Addendum](https://www.cloudflare.com/cloudflare-customer-dpa/), including the EU Standard Contractual Clauses for transfers outside the EEA.
 
-We collect minimal data to maintain functionality and security:
+Newsletter addresses are stored in our self-hosted Listmonk instance at Hetzner (Germany) and sent via Amazon SES (Frankfurt, Germany). Emails have no tracking pixels or tracked links. The signup form uses [Cloudflare Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) to block bots; it loads only when you use the form.
 
-- **Access Logs:** We collect anonymized logs that include browser type, referring/exit pages, date/time stamps, and operating system. These logs **do not** contain IP addresses.
+## 4. How long we keep it
 
-- **Error Logs:** If the server encounters an error, the error log may include the IP address and requested URL. These logs are deleted after 7 days.
+- Access and error logs: deleted after 7 days.
+- Security incident logs: deleted after the investigation, at most 30 days.
+- Newsletter addresses: until you ask us to delete them. Unsubscribing stops the emails (we keep the address on a suppression list so we don't email you again); email privacy@openfreemap.org to have your address deleted.
 
-- **IP Addresses (Temporary & Limited):** By default, our access logs do not contain IP addresses. However, if we detect a security incident (such as an attack on our service) or misuse, we may temporarily enable IP logging for a maximum of 30 days to investigate and resolve the issue. After this period or once the issue is resolved (whichever comes first), any logs containing IP addresses are permanently deleted.
+## 5. Your rights
 
-- **Server Location:** Our servers are hosted by Hetzner Online GmbH in Germany and Finland, where all logs are stored.
+You can ask to access, correct, delete, restrict or export your data, object to processing, or complain to your data protection authority. Contact privacy@openfreemap.org. Apart from newsletter subscriptions and short-lived error or incident logs, we keep no data linked to you.
 
-- **Cloudflare:** We may use Cloudflare as a CDN to improve service delivery. Cloudflare may collect certain information as described in their [privacy policy](https://www.cloudflare.com/privacypolicy/).
+## 6. Security
 
-- **Blog Newsletter (Optional):** If you subscribe, we collect your email address and send the newsletter only after you confirm by email. Addresses are stored in our self-hosted Listmonk instance on Hetzner Online GmbH (Germany), sent via Amazon SES (Frankfurt, Germany), and never shared with anyone else. Emails have no tracking pixels or tracked links, and include an unsubscribe link. The signup form uses [Cloudflare Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) to block bots; it loads only when you use the form and processes your IP address and browser details for that check.
+For security questions, contact security@openfreemap.org.
 
-### 2. HOW WE USE YOUR INFORMATION
+## 7. Changes
 
-We use the collected information to:
-
-- Maintain and improve our services
-- Protect against security threats and misuse
-- Send blog updates if you subscribe to our newsletter
-- Comply with legal obligations
-
-We process your information based on our legitimate interest in providing a secure, functional service in accordance with GDPR principles. We send the newsletter based on your consent, which you can withdraw at any time by unsubscribing.
-
-### 3. INFORMATION WE DO NOT COLLECT
-
-We do **not** collect or process:
-
-- User accounts or authentication data
-- Cookies or other tracking technologies
-- Payment information
-- Email addresses (except when you contact us directly or subscribe to our newsletter)
-- Sensitive personal information (political opinions, religious beliefs, health data, etc.)
-
-### 4. RETENTION
-
-All server logs are automatically deleted after 7 days, except logs collected during security incidents, which are deleted after a maximum of 30 days.
-
-Newsletter email addresses are kept until you ask us to delete them. Unsubscribing stops all emails but does not delete your address; email privacy@openfreemap.org to have it permanently deleted.
-
-### 5. SECURITY
-
-We implement reasonable security measures to protect your information. For security-related questions, contact security@openfreemap.org.
-
-### 6. YOUR RIGHTS UNDER GDPR
-
-You have the right to:
-
-- Access any personal data we hold about you
-- Request correction of inaccurate data
-- Request deletion of your data
-- Object to processing
-- File a complaint with your local Data Protection Authority
-
-To exercise these rights, contact us at privacy@openfreemap.org.
-
-### 7. CHANGES TO THIS POLICY
-
-We may update this Policy periodically. Changes will be posted on this page.
+Changes are posted on this page, with the date at the top.

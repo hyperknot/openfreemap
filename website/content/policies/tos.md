@@ -5,11 +5,11 @@ description: 'OpenFreeMap is a completely free service provided "as is", with no
 
 # OpenFreeMap Terms of Service
 
-**Last Updated:** November 24, 2026
+**Last Updated:** December 17, 2026
 
 ## Overview
 
-This Terms of Service agreement ("Agreement") is between Hyperknot Software Kft., located at Petofi Sandor utca 48., Ujlengyel, 2724, Hungary ("we," "us," "our"), and you ("you," "user"). It becomes effective when you use https://openfreemap.org ("Site").
+This Terms of Service agreement ("Agreement") is between Hyperknot Software Kft., located at Petofi Sandor utca 48., Ujlengyel, 2724, Hungary ("we," "us," "our"), and you ("you," "user"). It becomes effective when you use https://openfreemap.org or our public tile service at https://tiles.openfreemap.org (together, the "Site").
 
 OpenFreeMap is a completely free service provided "as-is," with no warranties. By using this Site, you accept these terms. If you disagree with them, please do not use the Site.
 
@@ -33,7 +33,7 @@ You agree to use the Site legally and responsibly. You will not:
 Your app may let users download areas for offline use if each download is:
 
 - at most 3,000 tiles and at most 50 MB
-- made with at most 4 parallel requests
+- made with at most 4 parallel requests, or with MapLibre Native's built-in offline download at its default settings
 - sent with a unique User-Agent identifying your app
 
 Larger areas or long routes can be saved as several separate downloads, each started by the user and each within these limits. For anything else, please contact us at info@openfreemap.org.
@@ -56,11 +56,11 @@ TO THE FULLEST EXTENT PERMITTED BY LAW, WE ARE NOT LIABLE FOR ANY DAMAGES ARISIN
 
 ## Site Availability and Changes
 
-We aim to maintain the Site's availability but may discontinue it at any time without notice. When possible, we will announce changes through our X and Bluesky accounts.
+We aim to maintain the Site's availability but may discontinue it at any time without notice. When possible, we will announce changes on our blog (https://openfreemap.org/blog/), where you can subscribe to the newsletter. We may also post on X and Bluesky, on a best-effort basis.
 
 ## Cloudflare CDN
 
-We may use Cloudflare as a CDN to deliver content more efficiently. By using the Site, you consent to Cloudflare's processing of your requests.
+We use Cloudflare as a CDN to deliver content. See our [Privacy Policy](/privacy/) for how requests are processed.
 
 ## Governing Law
 
@@ -68,14 +68,14 @@ This Agreement is governed by Hungarian law.
 
 ## Dispute Resolution
 
-Any dispute will be resolved by binding arbitration in Budapest, Hungary, on an individual basis.
+To the extent permitted by law, any dispute will be resolved in the courts of Budapest, Hungary.
 
 ## Changes to Terms
 
-We may update these Terms at any time. Updates will be announced on X and Bluesky. Your continued use after changes constitutes acceptance.
+We may update these Terms at any time. Changes are posted on this page with the updated date, and material changes will be announced on our blog. Your continued use after changes constitutes acceptance.
 
 ## Contact Information
 
 For questions about these Terms, email info@openfreemap.org.
 
-By using this Site, you also accept our [Privacy Policy](/privacy/).
+See our [Privacy Policy](/privacy/) for information on how we handle data.

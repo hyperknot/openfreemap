@@ -1,11 +1,11 @@
 ## Who is behind this project and how can I follow it?
 
-I'm [Zsolt Ero](https://hyperknot.com/) ([email](mailto:zsolt@openfreemap.org)).
+I'm [Zsolt Ero](https://hyperknot.com/) ([email](mailto:info@openfreemap.org)).
 
 After 9 years of running my own map tile infrastructure for [MapHub](https://maphub.net/), I've open-sourced it and launched OpenFreeMap.
 
 Blog: [openfreemap.org/blog](https://openfreemap.org/blog/) (official channel, with [RSS](https://openfreemap.org/rss.xml) and [email](https://openfreemap.org/blog/#subscribe)) \
-Announcements: [@OpenFreeMapOrg](https://x.com/OpenFreeMapOrg) (X), [@openfreemap.org](https://bsky.app/profile/openfreemap.org) (Bluesky) \
+Social media (best effort): [@OpenFreeMapOrg](https://x.com/OpenFreeMapOrg) (X), [@openfreemap.org](https://bsky.app/profile/openfreemap.org) (Bluesky) \
 Technical details: [@hyperknot](https://x.com/hyperknot) (X), [@hyperknot.com](https://bsky.app/profile/hyperknot.com) (Bluesky)
 
 GitHub: [openfreemap](https://github.com/hyperknot/openfreemap) and [openfreemap-styles](https://github.com/hyperknot/openfreemap-styles)
@@ -24,6 +24,6 @@ Since I've spent many years developing the map tile infrastructure for [MapHub](
 
 There is no technical reason why map hosting costs as much as it does today. Vector tiles are just static files. It's true that serving hundreds of millions of files is not easy, but at the end of the day, they are just files.
 
-Financially, the plan is to keep renting servers until they cover the bandwidth. I believe it can be self-sustainable if enough people subscribe to the support plans.
+Financially, the plan is to keep renting servers until they cover the bandwidth. I believe it can be self-sustainable through sponsorships and OpenFreeMap Custom.
 
-If this project helps you save on your map hosting costs, please consider subscribing to a support plan.
+If this project helps you save on your map hosting costs, please consider sponsoring the project.
