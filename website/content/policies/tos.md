@@ -5,7 +5,7 @@ description: 'OpenFreeMap is a completely free service provided "as is", with no
 
 # OpenFreeMap Terms of Service
 
-**Last Updated:** December 17, 2026
+**Last Updated:** December 19, 2026
 
 ## Overview
 
@@ -35,6 +35,7 @@ Your app may let users download areas for offline use if each download is:
 - at most 3,000 tiles and at most 50 MB
 - made with at most 4 parallel requests, or with MapLibre Native's built-in offline download at its default settings
 - sent with a unique User-Agent identifying your app
+- web apps don't need to set a User-Agent: browsers send a Referer automatically, which is enough
 
 Larger areas or long routes can be saved as several separate downloads, each started by the user and each within these limits. For anything else, please contact us at info@openfreemap.org.
 
