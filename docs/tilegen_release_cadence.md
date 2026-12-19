@@ -8,11 +8,11 @@ The tilegen cron file is `tilegen/cron.d/ofm_tilegen`.
 
 Planet release jobs run in UTC:
 
-| Time                                   | Job                             |
-| -------------------------------------- | ------------------------------- |
-| Sunday 08:00                           | Build and upload planet tiles   |
-| Tuesday 02:00 to 23:50, every 10 min   | Set the deployed planet version |
-| Wednesday 08:30                        | Purge old runs (all areas)      |
+| Time                                 | Job                             |
+| ------------------------------------ | ------------------------------- |
+| Sunday 08:00                         | Build and upload planet tiles   |
+| Tuesday 02:00 to 23:50, every 10 min | Set the deployed planet version |
+| Wednesday 08:30                      | Purge old runs (all areas)      |
 
 Monaco is built daily at 03:30 and its deployed version is set every 10 minutes from 01:00 to 02:50, so a Monaco build is deployed the next morning.
 
