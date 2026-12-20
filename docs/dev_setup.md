@@ -22,8 +22,7 @@ Host orb_my
   IdentityFile ~/.orbstack/ssh/id_ed25519
 ```
 
-Create a linux_host config once (its `hosts` array should contain your VM alias,
-e.g. `orb_my`), then deploy to it:
+Create a linux_host config once (its `hosts` array should contain your VM alias, e.g. `orb_my`), then deploy to it:
 
 ```
 cp config/linux_host/config.sample.jsonc config/linux_host/orb.jsonc

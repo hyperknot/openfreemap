@@ -42,8 +42,7 @@ I recommend running things quickly first, with `"areas": ["monaco"]` and then on
 
 #### 1. DNS setup
 
-Set up a server with enough SSD space (see system requirements) and configure the DNS for the subdomain of your choice.
-For example, make an A record for "maps.example.com" -> 185.199.110.153
+Set up a server with enough SSD space (see system requirements) and configure the DNS for the subdomain of your choice. For example, make an A record for "maps.example.com" -> 185.199.110.153
 
 #### 2. Clone and prepare `config` folder
 
