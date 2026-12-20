@@ -21,7 +21,8 @@
   },
   "linter": {
     "domains": {
-      "solid": "all",
+      // Solid repos run eslint-plugin-solid in Oxlint, which covers Biome's Solid rules.
+      "solid": "none",
     },
     "rules": {
       "style": {
