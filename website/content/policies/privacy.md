@@ -5,7 +5,7 @@ description: 'OpenFreeMap is completely free and collects minimal data: no user 
 
 # OpenFreeMap Privacy Policy
 
-**Last Updated:** December 17, 2026
+**Last Updated:** December 30, 2026
 
 OpenFreeMap is run by Hyperknot Software Kft., Petofi Sandor utca 48., Ujlengyel, 2724, Hungary. This policy covers our website (openfreemap.org) and our public tile service (tiles.openfreemap.org), including when our maps are shown in other websites and apps. For questions, contact privacy@openfreemap.org.
 
@@ -39,7 +39,7 @@ For websites and apps that use our maps, we are an independent controller. We do
 
 Our tile servers are hosted by Hetzner Online GmbH in Germany and Finland, where all logs are stored. Logs are not backed up.
 
-Our website and tile service are delivered through Cloudflare, which processes requests as our processor under its [Data Processing Addendum](https://www.cloudflare.com/cloudflare-customer-dpa/), including the EU Standard Contractual Clauses for transfers outside the EEA.
+Our website and tile service are delivered through Cloudflare, which processes requests as our processor under its [Data Processing Addendum](https://www.cloudflare.com/cloudflare-customer-dpa/), including the EU Standard Contractual Clauses for transfers outside the EEA. Cloudflare may process requests in any country where it has a data center.
 
 Newsletter addresses are stored in our self-hosted Listmonk instance at Hetzner (Germany) and sent via Amazon SES (Frankfurt, Germany). Emails have no tracking pixels or tracked links. The signup form uses [Cloudflare Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) to block bots; it loads only when you use the form.
 
