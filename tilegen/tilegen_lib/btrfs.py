@@ -190,10 +190,9 @@ def balance_btrfs(mnt: Path) -> None:
 
 
 def write_dedupl_fixed_log():
-    fixed_lines = [
-        line for line in Path('btrfs_extract_out.log').read_text().splitlines() if 'fixed' in line
-    ]
-    Path('btrfs_dedupl_fixed.log').write_text('\n'.join(fixed_lines))
+    # Line by line, as the planet extract log is bigger than 20 GB
+    with open('btrfs_extract_out.log') as src, open('btrfs_dedupl_fixed.log', 'w') as dst:
+        dst.writelines(line for line in src if 'fixed' in line)
 
 
 def cleanup_folder(run_folder: Path):
