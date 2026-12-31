@@ -1,5 +1,6 @@
 import errno
 import json
+import os
 import shutil
 import sqlite3
 from pathlib import Path
@@ -62,17 +63,22 @@ def write_dedupl_files(conn: sqlite3.Connection, dir_path: Path) -> None:
 
 def write_tile_files(conn: sqlite3.Connection, dir_path: Path) -> None:
     total = conn.execute('select count(*) from tiles_shallow').fetchone()[0]
-    extra_dedupl_copies: dict[Path, int] = {}
+    extra_dedupl_copies: dict[str, int] = {}
+    last_tile_dir = None
 
+    # Plain strings instead of Path: this runs 270M+ times for planet
     for i, (z, x, mbtiles_y, dedupl_id) in enumerate(
         conn.execute('select zoom_level, tile_column, tile_row, tile_data_id from tiles_shallow'),
         start=1,
     ):
-        dedupl_path = dir_path / 'dedupl' / dedupl_helper_path(dedupl_id)
-        tile_path = dir_path / 'tiles' / str(z) / str(x) / f'{flip_y(z, mbtiles_y)}.pbf'
-        tile_path.parent.mkdir(parents=True, exist_ok=True)
+        dedupl_path = f'{dir_path}/dedupl/{dedupl_helper_path(dedupl_id)}'
+        tile_dir = f'{dir_path}/tiles/{z}/{x}'
+        tile_path = f'{tile_dir}/{flip_y(z, mbtiles_y)}.pbf'
+        if tile_dir != last_tile_dir:
+            os.makedirs(tile_dir, exist_ok=True)
+            last_tile_dir = tile_dir
 
-        if tile_path.is_file():
+        if os.path.isfile(tile_path):
             continue
 
         try:
@@ -90,19 +96,19 @@ def write_tile_files(conn: sqlite3.Connection, dir_path: Path) -> None:
         print(f'hard link created {i}/{total} {i / total * 100:.1f}%: {tile_path}')
 
 
-def link_tile(tile_path: Path, dedupl_path: Path, extra_dedupl_copies: dict[Path, int]) -> None:
-    tile_path.hardlink_to(dedupl_copy_path(dedupl_path, extra_dedupl_copies))
+def link_tile(tile_path: str, dedupl_path: str, extra_dedupl_copies: dict[str, int]) -> None:
+    os.link(dedupl_copy_path(dedupl_path, extra_dedupl_copies), tile_path)
 
 
-def dedupl_copy_path(dedupl_path: Path, extra_dedupl_copies: dict[Path, int]) -> Path:
+def dedupl_copy_path(dedupl_path: str, extra_dedupl_copies: dict[str, int]) -> str:
     if dedupl_path not in extra_dedupl_copies:
         return dedupl_path
-    return dedupl_path.with_name(f'{dedupl_path.name}-{extra_dedupl_copies[dedupl_path]}')
+    return f'{dedupl_path}-{extra_dedupl_copies[dedupl_path]}'
 
 
-def dedupl_helper_path(dedupl_id: int) -> Path:
+def dedupl_helper_path(dedupl_id: int) -> str:
     str_num = f'{dedupl_id:09}'
-    return Path(str_num[:3]) / str_num[3:6] / f'{str_num[6:]}.pbf'
+    return f'{str_num[:3]}/{str_num[3:6]}/{str_num[6:]}.pbf'
 
 
 def flip_y(zoom: int, y: int) -> int:
