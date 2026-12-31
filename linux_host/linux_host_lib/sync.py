@@ -70,12 +70,12 @@ def full_sync() -> None:
 
             reconcile_mounts(retained_versions)
             write_nginx_config_if_changed(retained_versions, active_versions)
-            # Written after the reload, so the file means this version is live.
-            write_version_files(remote_deployed)
             # Loaded nginx configuration must stop referencing data before removal.
             garbage_collect(retained_versions)
 
             download_assets()
+            # Written last: auto_update false hosts stop syncing once these files exist.
+            write_version_files(remote_deployed)
         except CLOUDFLARE_ERRORS as e:
             # Public endpoint reads are unreliable: no alert, the next run retries.
             print(f'cloudflare: {type(e).__name__}: {e}; retrying next minute')
